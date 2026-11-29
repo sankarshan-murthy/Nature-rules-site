@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nature Rules – For the planet. For every living thing.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#quiz">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Nature Rules home">
+    <span class="logo-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 31V17M20 22c-6 0-9-4-9-9 6 0 9 4 9 9zm0-4c0-5 3-8 8-8 0 5-3 8-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="logo-text">nature<br>rules</span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#quiz">Find your buddy</a>
+    <a href="#spin">Spin a mission</a>
+    <a href="#missions">Pick a place</a>
+    <a href="#story">Our story</a>
+  </nav>
+  <a class="garden-pill" href="#garden" aria-label="Go to my garden">
+    <span id="navBuddy" aria-hidden="true">🌱</span>
+    <span><b id="navXp">0</b> XP</span>
+    <span class="pill-cta">My garden</span>
+  </a>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-label="Welcome">
+  <div class="scene" id="scene">
+    <div class="photo" id="photo">
+      <img src="img/hero.jpg" alt="A blue bay surrounded by forest, seen from above">
+      <div id="spots"></div>
+    </div>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <p class="eyebrow"><span class="dot"></span> For every living thing</p>
+    <h1>The future is<br>in our <em>nature.</em></h1>
+    <p class="lede">Five wild friends are camouflaged in this picture. Look closely. Can you spot them all?</p>
+    <div class="hero-ctas">
+      <a class="btn btn-lime" href="#quiz">Find my nature buddy <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#spin">Spin a mission</a>
+    </div>
+  </div>
+
+  <div class="finder" aria-live="polite">
+    <div class="finder-slots" id="finderSlots"></div>
+    <div class="finder-top"><span><b id="foundCount">0</b> of 5 found</span><button class="hint" id="hintBtn" type="button">Hint?</button></div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="quiz-sec" id="quiz">
+  <div class="wrap quiz-grid">
+    <div class="quiz-intro">
+      <p class="kicker">Nature buddy quiz</p>
+      <h2>Which creature<br>are you?</h2>
+      <p>Answer five quick questions to meet the buddy who'll cheer you on, and get a first mission picked just for you.</p>
+      <div class="buddy-row" aria-hidden="true">
+        <img src="img/turtle.jpg" alt="" style="object-position:62% 50%"><img src="img/panda.jpg" alt="" style="object-position:38% 45%"><img src="img/redpanda.jpg" alt="" style="object-position:38% 40%"><img src="img/fox.jpg" alt="" style="object-position:45% 30%">
+      </div>
+    </div>
+    <div class="quiz-card" id="quizCard" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ================= SPINNER ================= -->
+<section class="spin-sec" id="spin">
+  <div class="wrap spin-grid">
+    <div class="wheel-wrap">
+      <div class="wheel-pointer" aria-hidden="true"></div>
+      <div class="wheel" id="wheel"></div>
+      <button class="wheel-hub" id="spinBtn" type="button">SPIN</button>
+    </div>
+    <div class="spin-copy">
+      <p class="kicker kicker-dark">Mission spinner</p>
+      <h2>Got five minutes?<br>Help a little bit of the world.</h2>
+      <p>Spin the wheel and get a quick mission you can do right now. No sign-up needed.</p>
+      <div id="spinResult" class="spin-result" aria-live="polite">
+        <div class="spin-placeholder">Your mission will land here. Give it a spin!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLACES ================= -->
+<section class="missions-sec" id="missions">
+  <div class="wrap">
+    <p class="kicker">Pick a place</p>
+    <h2>Where will you help today?</h2>
+    <div class="place-grid" id="placeGrid"></div>
+    <div class="place-missions" id="placeMissions" aria-live="polite" hidden>
+      <div class="mission-grid" id="missionGrid"></div>
+      <button class="link-btn shuffle" id="shuffleBtn" type="button">Show me different ones ↻</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GARDEN ================= -->
+<section class="garden-sec" id="garden">
+  <div class="wrap garden-grid">
+    <div class="garden-panel">
+      <div class="garden-svg" id="gardenSvg"></div>
+      <div class="garden-caption" id="gardenCaption"></div>
+    </div>
+    <div class="garden-side">
+      <p class="kicker">My garden</p>
+      <h2 id="levelName">Seedling</h2>
+      <div class="xp-bar" role="progressbar" aria-label="XP progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xpBar"><span id="xpFill"></span></div>
+      <p class="xp-note" id="xpNote"></p>
+      <div class="buddy-chip" id="buddyChip"></div>
+      <h3 class="side-h">My missions</h3>
+      <ul class="my-missions" id="myMissions"></ul>
+      <button class="reset" id="resetBtn" type="button">Start over (clear my garden)</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STORY ================= -->
+<section class="story-sec" id="story">
+  <div class="wrap story-grid">
+    <div class="story-art" aria-hidden="true">
+      <div class="note-card">
+        <span class="tape"></span>
+        <p class="hand">My idea:</p>
+        <p class="hand big">More plant-based lunches at school!</p>
+        <p class="hand sign">— Lola, age 9</p>
+        <span class="placeholder-tag">Placeholder for Lola's real drawing</span>
+      </div>
+    </div>
+    <div>
+      <p class="kicker kicker-dark">Where it began</p>
+      <h2>It started with one kid<br>and one idea.</h2>
+      <p>Lola started Nature Rules when she was nine, inspired by her love for animals and a belief that everyday choices matter. One of her first ideas was to ask her school to offer more plant-based meals, and to help other students do the same.</p>
+      <p>Now it's your turn. You don't need all the answers. Curiosity, care and a willingness to learn are enough to begin.</p>
+      <div class="values">
+        <span>Care for living things</span><span>Make room for ideas</span><span>Build it together</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="logo-text footer-logo">nature rules</div>
+      <p>For the planet. For every living thing.</p>
+    </div>
+    <p class="grownups"><b>Grown-ups:</b> this draft saves progress only in this browser. Nothing is sent anywhere, and no account is needed to play.<br><span class="credits">Photos from Unsplash by Fabian Quintero, John Towner, Kalen Emsley, Luca Micheli, Edgar, Kristaps Ungurs, Laura College, Vitalii Onyshchuk, Wexor Tmg, Dmitry Grigoriev, Geranimo, Hugo Mai, Zdenek Machacek and the Smithsonian.</span></p>
+  </div>
+</footer>
+
+<!-- modal + toast + confetti -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-back" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-x" type="button" data-close aria-label="Close">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="app.js"></script>
+</body>
+</html>
